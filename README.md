@@ -61,9 +61,9 @@ capteur, JPEG, RAW.
 
 Le réglage de la veille et le diagnostic du capteur :
 
-![Réglages](docs/reglages.png)
+![Réglages](docs/reglages.webp)
 
-![Capacités du téléphone](docs/diagnostic.png)
+![Capacités du téléphone](docs/diagnostic.webp)
 
 ## Pendant la veille
 
@@ -106,8 +106,10 @@ souvent absents : le mode Nuit est alors masqué et le mode Jour prend le relais
 
 - Poser le téléphone sur une surface stable ou un petit trépied, à l'abri de la pluie ; viser la
   zone d'où viennent les éclairs, en laissant les deux tiers du cadre au ciel.
-- Mode Nuit : 1 à 2 s de pose, ISO bas (100–200). Un éclair est très lumineux ; monter les ISO ne
-  sert qu'à brûler l'éclair et à faire remonter le bruit du ciel.
+- Mode Nuit : la pose la plus longue que le capteur accepte, ISO bas (100–200). Le plafond varie
+  fortement d'un téléphone à l'autre — de moins d'une seconde à plusieurs dizaines ; le diagnostic
+  l'indique. Un éclair est très lumineux ; monter les ISO ne sert qu'à le brûler et à faire remonter
+  le bruit du ciel.
 - Mise au point sur l'infini, jamais en auto : de nuit l'autofocus cherche et rate.
 - Prévoir de la batterie. La veille tourne écran allumé ; le bouton lune passe l'écran au noir tout
   en gardant la caméra active.
