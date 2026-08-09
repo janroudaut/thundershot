@@ -1,4 +1,4 @@
-# ThunderShot
+# ⚡ ThunderShot
 
 Application Android qui guette les éclairs à ta place. Tu poses le téléphone face à l'orage,
 tu lances la veille, et l'app garde les photos qui contiennent un éclair.
