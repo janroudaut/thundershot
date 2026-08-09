@@ -3,6 +3,8 @@
 Application Android qui guette les éclairs à ta place. Tu poses le téléphone face à l'orage,
 tu lances la veille, et l'app garde les photos qui contiennent un éclair.
 
+**[Présentation et téléchargement →](https://janroudaut.github.io/thundershot/)**
+
 ## Installation
 
 Télécharger le fichier `.apk` depuis la [page des releases](https://github.com/janroudaut/thundershot/releases),
