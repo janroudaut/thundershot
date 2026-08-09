@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThunderShot — photographier les éclairs en autonomie</title>
+<meta name="description" content="Application Android qui guette les éclairs à votre place : poses longues enchaînées ou détection en direct, sortie JPEG et RAW.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='19' font-size='20'>⚡</text></svg>">
+<style>
+  :root {
+    --ink: #05070C;
+    --panel: #0E141F;
+    --line: #1B2434;
+    --text: #E6EAF2;
+    --muted: #9FAABB;
+    --amber: #FFD54A;
+    --storm: #7FB2E5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  header {
+    padding: 88px 0 64px;
+    background:
+      radial-gradient(1200px 400px at 50% -120px, rgba(255,213,74,.13), transparent 70%),
+      linear-gradient(180deg, #080B12, var(--ink));
+    border-bottom: 1px solid var(--line);
+  }
+  .bolt { width: 56px; height: 56px; display: block; margin-bottom: 20px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 .3em; letter-spacing: -.02em; }
+  .tagline { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 34em; margin: 0; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    display: inline-block; padding: 13px 22px; border-radius: 999px;
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+  }
+  .btn-main { background: var(--amber); color: #14100A; }
+  .btn-main:hover { background: #ffdf74; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+  .sub { color: var(--muted); font-size: .82rem; margin-top: 14px; }
+
+  section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--amber); margin: 0 0 26px; font-family: ui-monospace, monospace; font-weight: 600;
+  }
+  h3 { font-size: 1.15rem; margin: 0 0 .5em; }
+  p { margin: 0 0 1em; }
+  .lead { font-size: 1.08rem; }
+  .muted { color: var(--muted); }
+
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 26px;
+  }
+  .card .tag {
+    font-family: ui-monospace, monospace; font-size: .7rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--storm); display: block; margin-bottom: 10px;
+  }
+
+  .shots { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--line); border-radius: 12px; background: #000;
+  }
+  .shots figcaption { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+
+  ul { padding-left: 1.1em; margin: 0 0 1em; }
+  li { margin-bottom: .5em; }
+  strong { color: #fff; }
+
+  footer { padding: 48px 0 72px; color: var(--muted); font-size: .87rem; }
+  footer a { color: var(--storm); }
+  a { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 2 L4.5 13.5 H10 L9 22 L19.5 10 H13.5 Z" fill="#FFD54A"/>
+    </svg>
+    <h1>ThunderShot</h1>
+    <p class="tagline">
+      Posez le téléphone face à l'orage, lancez la veille. L'application ne garde
+      que les images contenant un éclair.
+    </p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://github.com/janroudaut/thundershot/releases/latest">Télécharger l'APK</a>
+      <a class="btn btn-ghost" href="https://github.com/janroudaut/thundershot">Code source</a>
+    </div>
+    <p class="sub">Android 10 ou plus récent · 1,8 Mo · accès à la caméra uniquement, aucun accès réseau</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Deux façons de guetter</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Mode nuit</span>
+        <h3>Poses longues enchaînées</h3>
+        <p class="muted">
+          Le capteur reste ouvert en permanence, en poses manuelles qui se succèdent sans
+          interruption. L'éclair tombe forcément dans l'une d'elles. Chaque pose est ensuite
+          analysée : celles qui ne contiennent rien sont jetées.
+        </p>
+        <p class="muted">
+          C'est la méthode des photographes d'orage, et la seule qui ne peut rien manquer par
+          latence de déclenchement.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag">Mode jour</span>
+        <h3>Détection en direct</h3>
+        <p class="muted">
+          Le flux vidéo est analysé en continu. Au flash, l'image déjà en mémoire est écrite
+          immédiatement — celle-là contient l'éclair à coup sûr — puis une capture pleine
+          résolution part dans la foulée.
+        </p>
+        <p class="muted">
+          Ce mode fonctionne aussi la nuit, sur les téléphones qui n'autorisent pas la pose
+          manuelle.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Reconnaître un éclair</h2>
+    <p class="lead">
+      Chaque image est réduite à une grille de 24 × 18 luminances, comparée à une référence
+      glissante de la scène. Le déclenchement exige <strong>deux conditions simultanées</strong> :
+      un écart net à cette référence <em>et</em> une montée brutale par rapport à l'image
+      précédente.
+    </p>
+    <p class="muted">
+      La seconde condition fait tout le travail. Sans elle, un simple seuil de luminosité
+      déclencherait sur le lever du jour, un nuage qui s'éclaircit ou des phares qui approchent.
+      Un éclair, lui, apparaît en une image.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que le téléphone sait faire</h2>
+    <p class="muted">
+      Les capacités du capteur sont lues au démarrage et les réglages bornés en conséquence :
+      pose la plus longue acceptée, plage ISO, présence du RAW. Sans pose manuelle, le mode Nuit
+      est masqué et le mode Jour prend le relais.
+    </p>
+    <div class="shots">
+      <figure>
+        <img src="reglages.webp" alt="Écran des réglages : mode de guet, sensibilité, pose, mise au point, enregistrement" loading="lazy">
+        <figcaption>Réglage de la veille : sensibilité, pose, ISO, mise au point, arrêt automatique.</figcaption>
+      </figure>
+      <figure>
+        <img src="diagnostic.webp" alt="Écran de diagnostic listant les capacités Camera2 de chaque caméra" loading="lazy">
+        <figcaption>Diagnostic : ce que chaque caméra autorise réellement, avant de viser.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Sur le terrain</h2>
+    <ul class="muted">
+      <li>Poser le téléphone sur une surface stable, à l'abri de la pluie, en laissant les deux
+        tiers du cadre au ciel.</li>
+      <li><strong>ISO bas</strong> (100–200) et la pose la plus longue que le capteur accepte : un
+        éclair est très lumineux, monter les ISO ne fait que le brûler et bruiter le ciel.</li>
+      <li><strong>Mise au point sur l'infini</strong>, jamais en automatique — de nuit, l'autofocus
+        cherche et rate.</li>
+      <li>Le bouton lune passe l'écran au noir sans interrompre la veille, pour économiser la
+        batterie et préserver la vision nocturne.</li>
+    </ul>
+    <p class="muted">
+      Les photos arrivent dans <code>Pictures/ThunderShot</code>, en JPEG et en DNG lorsque le
+      capteur en produit. Le RAW conserve toute la dynamique : de quoi rattraper après coup un
+      éclair surexposé ou un ciel trop sombre.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Application libre sous <a href="https://github.com/janroudaut/thundershot/blob/main/LICENSE">WTFPL</a> —
+      code source sur <a href="https://github.com/janroudaut/thundershot">GitHub</a>.
+    </p>
+    <p>Kotlin · Jetpack Compose · Camera2</p>
+  </div>
+</footer>
+
+</body>
+</html>
