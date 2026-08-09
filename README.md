@@ -3,6 +3,19 @@
 Application Android qui guette les éclairs à ta place. Tu poses le téléphone face à l'orage,
 tu lances la veille, et l'app garde les photos qui contiennent un éclair.
 
+## Installation
+
+Télécharger le fichier `.apk` depuis la [page des releases](https://github.com/janroudaut/thundershot/releases),
+puis l'ouvrir sur le téléphone. Android demandera d'autoriser l'installation depuis l'application qui
+sert de source — le navigateur ou le gestionnaire de fichiers ; c'est normal pour une application qui
+ne vient pas du Play Store.
+
+Il faut Android 10 (API 29) ou plus récent. L'accès à la caméra est demandé au premier lancement ;
+aucune autre permission n'est réclamée, et l'app ne réclame pas l'accès au réseau.
+
+Au premier démarrage, ouvrir l'écran de diagnostic (icône ⓘ, veille à l'arrêt) : il indique ce que
+le capteur autorise réellement, et notamment si le mode Nuit est disponible sur l'appareil.
+
 ## Les deux modes
 
 **Mode Nuit — poses longues enchaînées.** Le capteur reste ouvert en permanence, en poses manuelles
