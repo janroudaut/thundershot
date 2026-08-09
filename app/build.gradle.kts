@@ -16,10 +16,26 @@ android {
         versionName = "1.0"
     }
 
+    // Le keystore vit hors du dépôt : renseigner thundershotKeystore & co dans
+    // ~/.gradle/gradle.properties. Sans lui, le build release reste possible mais non signé.
+    val keystorePath = providers.gradleProperty("thundershotKeystore").orNull
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = providers.gradleProperty("thundershotKeystorePassword").get()
+                keyAlias = providers.gradleProperty("thundershotKeyAlias").get()
+                keyPassword = providers.gradleProperty("thundershotKeyPassword").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
@@ -33,6 +49,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 

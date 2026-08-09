@@ -9,10 +9,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -61,6 +64,8 @@ import com.thundershot.ui.theme.Alert
 import com.thundershot.ui.theme.Amber
 import com.thundershot.ui.theme.StormBlue
 import kotlinx.coroutines.delay
+import kotlin.math.max
+import kotlin.math.min
 
 @Composable
 fun CaptureScreen(
@@ -75,11 +80,25 @@ fun CaptureScreen(
     val previewSize = state.camera?.previewSize()?.let { Size(it.width, it.height) }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        CameraPreview(
-            bufferSize = previewSize,
-            modifier = Modifier.fillMaxSize(),
-            onSurface = onSurface,
-        )
+        // Étirer l'aperçu au format de l'écran déformerait la scène — un disque deviendrait ovale —
+        // et fausserait le cadrage : on montre le champ réellement capturé, bandes noires comprises.
+        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            val longSide = max(previewSize?.width ?: 16, previewSize?.height ?: 9).toFloat()
+            val shortSide = min(previewSize?.width ?: 16, previewSize?.height ?: 9).toFloat()
+            val portrait = maxHeight > maxWidth
+            val frameRatio = if (portrait) shortSide / longSide else longSide / shortSide
+            val screenRatio = maxWidth / maxHeight
+
+            CameraPreview(
+                bufferSize = previewSize,
+                modifier = if (frameRatio > screenRatio) {
+                    Modifier.fillMaxWidth().aspectRatio(frameRatio)
+                } else {
+                    Modifier.fillMaxHeight().aspectRatio(frameRatio)
+                },
+                onSurface = onSurface,
+            )
+        }
 
         Box(
             Modifier

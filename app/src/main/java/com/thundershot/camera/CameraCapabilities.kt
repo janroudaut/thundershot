@@ -8,6 +8,7 @@ import android.hardware.camera2.CameraMetadata
 import android.util.Range
 import android.util.Rational
 import android.util.Size
+import kotlin.math.abs
 
 /** Ce que le capteur sait faire, une fois interrogé. Détermine les modes réellement proposés. */
 data class CameraCapabilities(
@@ -24,6 +25,7 @@ data class CameraCapabilities(
     val jpegSizes: List<Size>,
     val yuvSizes: List<Size>,
     val rawSize: Size?,
+    val pixelArraySize: Size?,
     val sensorOrientation: Int,
     val maxAnalysisFps: Int,
 ) {
@@ -36,7 +38,23 @@ data class CameraCapabilities(
     /** Focus fixe : pas de moteur AF, la scène lointaine est déjà nette. */
     val fixedFocus: Boolean get() = minFocusDistance == 0f
 
-    val largestJpeg: Size? get() = jpegSizes.maxByOrNull { it.width.toLong() * it.height }
+    /**
+     * La plus grande taille JPEG *au format du capteur*. Beaucoup d'appareils proposent un 16:9 plus
+     * défini, mais rogné en haut et en bas : sur un orage, le ciel perdu coûte plus cher que les
+     * pixels gagnés. On ne renonce au cadre complet que s'il fait moins de 60 % de la définition.
+     */
+    val largestJpeg: Size?
+        get() {
+            val biggest = jpegSizes.maxByOrNull { it.width.toLong() * it.height } ?: return null
+            val aspect = pixelArraySize?.let { it.width.toDouble() / it.height } ?: return biggest
+            val fullFrame = jpegSizes
+                .filter { abs(it.width.toDouble() / it.height - aspect) < 0.02 }
+                .maxByOrNull { it.width.toLong() * it.height }
+                ?: return biggest
+            val enough = fullFrame.width.toLong() * fullFrame.height >=
+                biggest.width.toLong() * biggest.height * 0.6
+            return if (enough) fullFrame else biggest
+        }
 
     val megapixels: Double
         get() = largestJpeg?.let { it.width.toLong() * it.height / 1_000_000.0 } ?: 0.0
@@ -126,6 +144,7 @@ data class CameraCapabilities(
                 jpegSizes = jpeg,
                 yuvSizes = yuv,
                 rawSize = raw,
+                pixelArraySize = c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE),
                 sensorOrientation = c.get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 90,
                 maxAnalysisFps = fps.coerceIn(1, 240),
             )

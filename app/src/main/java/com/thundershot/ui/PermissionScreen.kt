@@ -32,7 +32,7 @@ fun PermissionScreen(onRequest: () -> Unit) {
     ) {
         Icon(BoltIcon, null, tint = Amber, modifier = Modifier.height(56.dp))
         Spacer(Modifier.height(16.dp))
-        Text("ThunderShot", fontSize = 24.sp)
+        Text("ThunderShot", fontSize = 24.sp, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(12.dp))
         Text(
             "L'accès à la caméra est nécessaire pour guetter les éclairs.",

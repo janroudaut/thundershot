@@ -35,6 +35,23 @@ Les photos vont dans `Pictures/ThunderShot` et apparaissent directement dans la 
 - `ThunderShot_<date>.dng` — le RAW, si le capteur en produit
 - `ThunderShot_<date>_instant.jpg` — en mode Jour, l'image de secours prise dans le tampon
 
+Les JPEG issus du capteur portent l'EXIF complet écrit par la caméra : temps de pose, ISO,
+ouverture, focale, date à la sous-seconde. L'image de secours, comprimée depuis le tampon d'analyse,
+n'en aurait aucun : l'app y écrit elle-même orientation, date et appareil.
+
+Le JPEG et le RAW ne cadrent pas forcément pareil. Beaucoup de capteurs n'exposent leur pleine
+définition qu'en 16:9 côté JPEG, alors que le RAW sort au format natif du capteur, plus haut. En cas
+de doute sur ce qui est réellement enregistré, l'écran de diagnostic affiche les trois tailles :
+capteur, JPEG, RAW.
+
+## À l'écran
+
+Le réglage de la veille et le diagnostic du capteur :
+
+![Réglages](docs/reglages.png)
+
+![Capacités du téléphone](docs/diagnostic.png)
+
 ## Pendant la veille
 
 L'app occupe tout l'écran, barres système masquées ; un balayage depuis un bord les rappelle
@@ -81,3 +98,10 @@ souvent absents : le mode Nuit est alors masqué et le mode Jour prend le relais
 - Mise au point sur l'infini, jamais en auto : de nuit l'autofocus cherche et rate.
 - Prévoir de la batterie. La veille tourne écran allumé ; le bouton lune passe l'écran au noir tout
   en gardant la caméra active.
+
+## Licence
+
+Copyright (C) 2026 Jan Roudaut
+
+Ce travail est libre. Vous pouvez le redistribuer et/ou le modifier selon les termes de la
+[Do What The Fuck You Want To Public License, version 2](LICENSE).

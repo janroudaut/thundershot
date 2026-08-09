@@ -420,7 +420,14 @@ class CameraEngine(private val context: Context) {
                     val jpeg = runCatching {
                         YuvConverter.nv21ToJpeg(frame.nv21, frame.width, frame.height, settings.jpegQuality)
                     }.getOrNull() ?: return@execute
-                    val saved = writer.writeJpeg(jpeg, baseName, suffix = "_instant")
+                    val saved = writer.writeBufferedJpeg(
+                        bytes = jpeg,
+                        baseName = baseName,
+                        suffix = "_instant",
+                        orientationDegrees = jpegOrientation(),
+                        exposureNs = null,
+                        iso = null,
+                    )
                     emit(
                         EngineEvent.Captured(
                             ShotRecord(
@@ -647,7 +654,7 @@ class CameraEngine(private val context: Context) {
         val result = slot.result
         val chars = characteristics
         if (raw != null && result != null && chars != null) {
-            runCatching { writer.writeDng(chars, result, raw, baseName) }
+            runCatching { writer.writeDng(chars, result, raw, baseName, jpegOrientation()) }
                 .onFailure { Log.w(TAG, "écriture DNG en échec", it) }
                 .getOrNull()?.let(files::add)
         }

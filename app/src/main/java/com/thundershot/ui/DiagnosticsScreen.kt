@@ -1,5 +1,7 @@
 package com.thundershot.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,9 +29,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.thundershot.BuildConfig
 import com.thundershot.camera.CameraCapabilities
 import com.thundershot.state.UiState
 import com.thundershot.ui.theme.Alert
@@ -55,9 +59,18 @@ fun DiagnosticsScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour")
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    "Retour",
+                    tint = MaterialTheme.colorScheme.onBackground,
+                )
             }
-            Text("Capacités du téléphone", fontSize = 18.sp, fontFamily = FontFamily.Monospace)
+            Text(
+                "Capacités du téléphone",
+                fontSize = 18.sp,
+                fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
         }
 
         state.cameras.forEach { camera ->
@@ -98,13 +111,21 @@ fun DiagnosticsScreen(
 
                     Line("Niveau Camera2", camera.hardwareLevelName)
                     Line(
-                        "Définition",
+                        "Capteur",
+                        camera.pixelArraySize?.let { "${it.width} × ${it.height}" } ?: "—",
+                    )
+                    Line(
+                        "JPEG enregistré",
                         camera.largestJpeg?.let {
                             String.format(
                                 Locale.FRANCE, "%d × %d (%.1f Mpx)",
                                 it.width, it.height, camera.megapixels
                             )
                         } ?: "—",
+                    )
+                    Line(
+                        "RAW enregistré",
+                        camera.rawSize?.let { "${it.width} × ${it.height}" } ?: "—",
                     )
                     Verdict("Pose manuelle", camera.manualSensor)
                     Line(
@@ -150,8 +171,26 @@ fun DiagnosticsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
         )
+
+        val context = LocalContext.current
+        Text(
+            text = "ThunderShot $versionName · code source sur GitHub",
+            fontSize = 11.sp,
+            color = Amber,
+            modifier = Modifier
+                .padding(horizontal = 20.dp, vertical = 4.dp)
+                .clickable {
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL)))
+                    }
+                },
+        )
     }
 }
+
+private const val REPO_URL = "https://github.com/janroudaut/thundershot"
+
+private val versionName: String get() = BuildConfig.VERSION_NAME
 
 @Composable
 private fun Line(label: String, value: String) {

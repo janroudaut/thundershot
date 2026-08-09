@@ -63,9 +63,18 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour")
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    "Retour",
+                    tint = MaterialTheme.colorScheme.onBackground,
+                )
             }
-            Text("Réglages", fontSize = 20.sp, fontFamily = FontFamily.Monospace)
+            Text(
+                "Réglages",
+                fontSize = 20.sp,
+                fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
         }
 
         Section("Mode de guet") {
